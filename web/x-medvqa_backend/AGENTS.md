@@ -10,6 +10,7 @@ X-MedVQA is an educational and research prototype that accepts a static medical 
 
 ## 2. Current development situation
 
+- This repository is shared by different developers. Restrict all filesystem access to the `web/` directory and its descendants; do not inspect, list, read, or modify anything in a parent directory of `web/`.
 - Current focus: application backend development, not frontend or AI model implementation.
 - A teammate independently develops the Python AI inference pipeline.
 - An existing project repository is currently inaccessible. Develop in an independent private backend repository until access is restored.
