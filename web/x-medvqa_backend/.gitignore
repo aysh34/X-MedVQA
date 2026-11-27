@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build and compilation
+dist/
+build/
+*.tsbuildinfo
+
+# Developement Folders
+plans/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing and coverage
+coverage/
+.nyc_output/
+test-results/
+
+# Cache and temporary files
+.cache/
+.temp/
+.tmp/
+tmp/
+.eslintcache
+
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+
+# Medical uploads and generated outputs
+uploads/
+outputs/
+heatmaps/
+reports/
+
+# IDE and editor configurations
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local AI development artifacts
+__pycache__/
+.venv/
+.ipynb_checkpoints/
