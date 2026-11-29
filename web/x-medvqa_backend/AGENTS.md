@@ -98,6 +98,8 @@ x-medvqa-backend/
 │   │   └── admin/                  # Optional index management
 │   ├── services/                   # Shared cross-feature application services
 │   ├── integrations/
+│   │   ├── clerk/
+│   │   │   └── connection.ts
 │   │   └── ai/
 │   │       ├── ai.client.ts        # HTTP transport and timeout handling
 │   │       ├── ai.validation.ts    # Runtime inference contract schemas
@@ -114,8 +116,7 @@ x-medvqa-backend/
 │   ├── constants/                  # Shared fixed values, when needed
 │   ├── types/                      # Shared declarations, when needed
 │   ├── utils/                      # Pure reusable helpers, when needed
-│   ├── app.ts                      # Express app composition and export
-│   └── server.ts                   # Startup and graceful shutdown
+│   └── app.ts                      # Express app composition, startup and graceful shutdown
 ├── tests/
 │   ├── unit/
 │   ├── integration/
@@ -153,7 +154,7 @@ x-medvqa-backend/
 | Integrations | Encapsulate external service protocols, response validation and transport failures. |
 | Middleware | Handle cross-cutting HTTP concerns such as authentication, authorization and error handling. |
 | Database | Own connection configuration and relational schema definitions. |
-| App / server | Separate application composition from process startup so tests can import the app without listening on a port. |
+| App | Instantiate and configure the Express app, start listening from `app.ts`, and handle graceful shutdown. |
 
 Typical dependency flow: router → middleware → controller → service → repository or AI client. Repositories depend on the database client. Keep feature-specific helpers, constants and types inside their owning feature; promote them to shared folders only when genuinely reused. Shared services may coordinate reusable cross-feature operations and should remain independent of Express request/response objects. Create them only when genuine reuse is needed. Avoid circular dependencies, direct database access in controllers, and HTTP transport logic in services. Not every feature requires every layer; for example, VQA does not need a repository merely to call the inference service.
 
@@ -161,7 +162,7 @@ Use kebab-case filenames with consistent responsibility suffixes (`users.service
 
 ### Initial scaffold
 
-Start with `src/config/env.ts`, `src/app.ts`, `src/server.ts`, `src/routes/index.ts`, `src/errors/app.error.ts`, `src/middleware/error.middleware.ts`, and a health endpoint integration test. Add database infrastructure and feature modules in the implementation order in section 9. Defer optional modules, deployment files and unused shared folders until needed.
+Start with `src/config/env.ts`, `src/app.ts`, `src/routes/index.ts`, `src/errors/app.error.ts`, and `src/middleware/error.middleware.ts`. `app.ts` is the sole backend initialization entry point. Add database infrastructure and feature modules in the implementation order in section 9. Defer tests, optional modules, deployment files and unused shared folders until needed.
 
 ## 6. Data model and privacy boundary
 
@@ -221,7 +222,7 @@ Validate Base64 decoding, actual PNG/JPG format, decoded size and question lengt
 
 ## 9. Implementation order
 
-1. Inspect repository; initialize Express/TypeScript/pnpm foundation, environment validation, app/server separation, health route, centralized errors and basic tests.
+1. Inspect repository; initialize Express/TypeScript/pnpm foundation, environment validation, the `app.ts` entry point, health route and centralized errors.
 2. Agree on API contract with AI teammate early; document in OpenAPI.
 3. Configure PostgreSQL/Drizzle, schema constraints and migrations using isolated development credentials.
 4. Implement Clerk authentication, user provisioning and RBAC; test protected routes.
